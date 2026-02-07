@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalMente - Reportes y Estadísticas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body style="background:var(--gray-50);">
+    <nav class="vm-navbar">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="panel.html" class="btn-vm btn-vm-ghost"><i class="bi bi-arrow-left me-1"></i> Panel</a>
+            <span class="fw-bold" style="color:var(--primary-dark);font-size:1.1rem;"><i class="bi bi-graph-up-arrow me-1"></i> REPORTES & ESTADÍSTICAS</span>
+            <div style="width:80px;"></div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <!-- STAT CARDS -->
+        <div class="row g-3 mb-4">
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--danger-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-heart-pulse" style="color:var(--danger);"></i>
+                        </div>
+                        <span class="vm-stat-label">Mediciones</span>
+                    </div>
+                    <span class="vm-stat-number" style="color:var(--danger);" id="repTotalMediciones">0</span>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-activity" style="color:var(--primary);"></i>
+                        </div>
+                        <span class="vm-stat-label">Promedio Presión</span>
+                    </div>
+                    <span class="vm-stat-number" style="color:var(--primary);" id="repPromedioPresion">--/--</span>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-trophy" style="color:var(--accent);"></i>
+                        </div>
+                        <span class="vm-stat-label">Puntos Totales</span>
+                    </div>
+                    <span class="vm-stat-number" style="color:var(--accent);" id="repTotalPuntos">0</span>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--info-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-check2-circle" style="color:var(--info);"></i>
+                        </div>
+                        <span class="vm-stat-label">Adherencia Med.</span>
+                    </div>
+                    <span class="vm-stat-number" style="color:var(--info);" id="repAdherencia">0%</span>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-controller" style="color:var(--accent);"></i>
+                        </div>
+                        <span class="vm-stat-label">Partidas Jugadas</span>
+                    </div>
+                    <span class="vm-stat-number" id="repPartidas">0</span>
+                </div>
+            </div>
+            <div class="col-md-4 col-6">
+                <div class="vm-stat-card">
+                    <div class="d-flex align-items-center gap-2 mb-2">
+                        <div style="width:36px;height:36px;border-radius:10px;background:var(--danger-light);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-capsule" style="color:var(--danger);"></i>
+                        </div>
+                        <span class="vm-stat-label">Medicamentos</span>
+                    </div>
+                    <span class="vm-stat-number" style="color:var(--danger);" id="repMedicamentos">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- CHART -->
+        <div class="vm-card p-4 mb-4">
+            <h5 class="fw-bold mb-1">Evolución de Presión Arterial</h5>
+            <p class="text-muted mb-3" style="font-size:.85rem;">Últimas 14 mediciones (sistólica)</p>
+            <div class="vm-chart-bar" id="reportChartPresion" style="height:200px;padding-bottom:30px;"></div>
+            <div class="d-flex gap-4 mt-4 justify-content-center">
+                <span class="d-flex align-items-center gap-1" style="font-size:.8rem;">
+                    <span style="width:12px;height:12px;border-radius:3px;background:var(--primary);display:inline-block;"></span> Normal
+                </span>
+                <span class="d-flex align-items-center gap-1" style="font-size:.8rem;">
+                    <span style="width:12px;height:12px;border-radius:3px;background:var(--accent);display:inline-block;"></span> Elevado
+                </span>
+                <span class="d-flex align-items-center gap-1" style="font-size:.8rem;">
+                    <span style="width:12px;height:12px;border-radius:3px;background:var(--danger);display:inline-block;"></span> Alto
+                </span>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- HISTORIAL VITALES -->
+            <div class="col-lg-7">
+                <div class="vm-card">
+                    <div class="p-3" style="border-bottom:1px solid var(--gray-100);">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-heart-pulse me-1" style="color:var(--danger);"></i> Historial Completo de Vitales</h5>
+                    </div>
+                    <div style="overflow-x:auto;max-height:400px;overflow-y:auto;">
+                        <table class="vm-table">
+                            <thead>
+                                <tr><th>Fecha</th><th>Sistólica</th><th>Diastólica</th><th>Pulso</th><th>Estado</th></tr>
+                            </thead>
+                            <tbody id="tablaVitalesCompleta"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- HISTORIAL JUEGOS -->
+            <div class="col-lg-5">
+                <div class="vm-card">
+                    <div class="p-3" style="border-bottom:1px solid var(--gray-100);">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-controller me-1" style="color:var(--accent);"></i> Puntuaciones</h5>
+                    </div>
+                    <div style="overflow-x:auto;max-height:400px;overflow-y:auto;">
+                        <table class="vm-table">
+                            <thead>
+                                <tr><th>Fecha</th><th>Juego</th><th>Puntos</th></tr>
+                            </thead>
+                            <tbody id="tablaScores"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="vm-footer mt-4"><div class="container"><p class="mb-0">&copy; 2026 VitalMente. Daniel Cuñez & Pardo Anthony</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

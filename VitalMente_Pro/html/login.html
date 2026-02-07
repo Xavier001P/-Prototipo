@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalMente - Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <div class="login-page">
+        <div class="login-container">
+            <div class="text-center mb-4">
+                <a href="../index.html" class="text-decoration-none text-white" style="font-family:'Playfair Display',serif;font-size:2rem;">
+                    <i class="bi bi-heart-pulse-fill me-2"></i>VitalMente
+                </a>
+            </div>
+
+            <div class="login-card animate-in">
+                <div class="text-center mb-4">
+                    <h2 class="fw-bold mb-1">¡Bienvenido de vuelta!</h2>
+                    <p class="text-muted">Ingresa tus datos para continuar</p>
+                </div>
+
+                <div id="loginError" style="display:none;background:var(--danger-light);color:#991B1B;padding:12px 16px;border-radius:10px;font-size:.9rem;font-weight:600;margin-bottom:16px;text-align:center;">
+                </div>
+
+                <form id="loginForm">
+                    <div class="mb-3">
+                        <label class="vm-label" for="inputUsuario">Usuario</label>
+                        <input type="text" id="inputUsuario" class="vm-input" placeholder="Ingresa tu usuario" autocomplete="username">
+                    </div>
+                    <div class="mb-4">
+                        <label class="vm-label" for="inputPassword">Contraseña</label>
+                        <input type="password" id="inputPassword" class="vm-input" placeholder="Ingresa tu contraseña" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn-vm btn-vm-primary w-100 justify-content-center" style="padding:14px;font-size:1rem;">
+                        <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                    </button>
+                </form>
+
+                <div class="text-center mt-4">
+                    <p class="text-muted mb-2" style="font-size:.85rem;">¿No tienes cuenta?</p>
+                    <a href="registro.html" class="btn-vm btn-vm-outline w-100 justify-content-center">Crear cuenta nueva</a>
+                </div>
+
+                <div class="mt-4 p-3" style="background:var(--gray-50);border-radius:12px;">
+                    <p class="text-muted mb-1" style="font-size:.75rem;font-weight:700;text-transform:uppercase;">Usuarios de prueba:</p>
+                    <p class="mb-0" style="font-size:.8rem;color:var(--gray-600);">
+                        <strong>admin</strong> / admin123 &nbsp;·&nbsp; <strong>roberto</strong> / 1234 &nbsp;·&nbsp; <strong>marta</strong> / 1234
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="../index.html" class="text-white text-decoration-none" style="font-size:.9rem;opacity:.7;">
+                    <i class="bi bi-arrow-left me-1"></i> Volver al inicio
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalMente - Comunidad</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body style="background:var(--gray-50);">
+    <nav class="vm-navbar">
+        <div class="container d-flex align-items-center justify-content-between">
+            <a href="panel.html" class="btn-vm btn-vm-ghost"><i class="bi bi-arrow-left me-1"></i> Panel</a>
+            <span class="fw-bold" style="color:var(--info);font-size:1.1rem;"><i class="bi bi-chat-dots-fill me-1"></i> COMUNIDAD</span>
+            <div style="width:80px;"></div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row g-4">
+            <!-- CHAT -->
+            <div class="col-lg-6">
+                <div class="vm-card overflow-hidden" style="height:580px;display:flex;flex-direction:column;">
+                    <div class="p-3 d-flex align-items-center gap-3" style="background:var(--info);color:#fff;">
+                        <div style="width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div>
+                            <h6 class="mb-0 fw-bold">Asistente Vital</h6>
+                            <small style="opacity:.7;"><i class="bi bi-circle-fill" style="font-size:.4rem;color:#4ade80;"></i> En línea</small>
+                        </div>
+                    </div>
+                    <div id="chatMessages" style="flex:1;overflow-y:auto;padding:20px;display:flex;flex-direction:column;"></div>
+                    <!-- Quick options -->
+                    <div id="quickOptions" class="p-2 d-flex flex-wrap gap-2" style="border-top:1px solid var(--gray-100);">
+                        <button onclick="quickChat('Me siento muy bien hoy')" class="btn-vm btn-vm-outline" style="padding:6px 14px;font-size:.8rem;">😄 Me siento bien</button>
+                        <button onclick="quickChat('Estoy un poco cansado')" class="btn-vm btn-vm-outline" style="padding:6px 14px;font-size:.8rem;">😴 Cansado</button>
+                        <button onclick="quickChat('Me gustaría platicar')" class="btn-vm btn-vm-outline" style="padding:6px 14px;font-size:.8rem;">💬 Platicar</button>
+                    </div>
+                    <div class="vm-chat-input-area">
+                        <input type="text" id="chatInput" class="vm-input" placeholder="Escribe un mensaje..." style="flex:1;">
+                        <button onclick="sendChatMessage()" class="btn-vm btn-vm-primary" style="padding:10px 18px;"><i class="bi bi-send-fill"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GROUPS -->
+            <div class="col-lg-6">
+                <h5 class="fw-bold mb-3">Tus Grupos de Interés</h5>
+
+                <div class="vm-card mb-4 overflow-hidden" style="background:linear-gradient(135deg, var(--info), #6366F1);">
+                    <div class="p-4 text-white">
+                        <span class="vm-badge" style="background:rgba(255,255,255,.2);color:#fff;">Reunión hoy 5:00 PM</span>
+                        <h4 class="fw-bold mt-2 mb-1">Club de Lectura</h4>
+                        <p class="mb-3" style="opacity:.8;font-size:.9rem;">Leyendo "Cien años de soledad" — Capítulo 4</p>
+                        <button class="btn-vm btn-vm-white" style="padding:10px 20px;" onclick="showToast('Conectando con el Club de Lectura...')">
+                            <i class="bi bi-camera-video-fill"></i> Unirse
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="vm-card vm-card-hover p-3 h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div style="width:36px;height:36px;border-radius:10px;background:var(--primary-light);display:flex;align-items:center;justify-content:center;">
+                                    <i class="bi bi-flower1" style="color:var(--primary);"></i>
+                                </div>
+                                <h6 class="fw-bold mb-0">Jardinería</h6>
+                            </div>
+                            <p class="text-muted" style="font-size:.8rem;">12 miembros activos</p>
+                            <button class="btn-vm btn-vm-outline w-100 justify-content-center" style="padding:6px;font-size:.8rem;" onclick="showToast('Abriendo grupo de Jardinería...')">Ver mensajes</button>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="vm-card vm-card-hover p-3 h-100">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <div style="width:36px;height:36px;border-radius:10px;background:var(--accent-light);display:flex;align-items:center;justify-content:center;">
+                                    <i class="bi bi-music-note-beamed" style="color:var(--accent);"></i>
+                                </div>
+                                <h6 class="fw-bold mb-0">Música 60s</h6>
+                            </div>
+                            <p class="text-muted" style="font-size:.8rem;">8 miembros activos</p>
+                            <button class="btn-vm btn-vm-outline w-100 justify-content-center" style="padding:6px;font-size:.8rem;" onclick="showToast('Abriendo grupo de Música...')">Ver mensajes</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="vm-footer mt-4"><div class="container"><p class="mb-0">&copy; 2026 VitalMente. Daniel Cuñez & Pardo Anthony</p></div></footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>
